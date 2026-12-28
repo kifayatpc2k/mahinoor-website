@@ -1,0 +1,8 @@
+# Open Tasks
+
+- The secondary Sapovnela note awaits the exact wording requested from the user; its separate configuration value stays empty and hidden until supplied.
+- The sarha.world connection is intentionally deferred until explicitly requested; no domain or DNS settings have been changed. The optional steps are in `DOMAIN_SETUP.md`.
+- The exact personal message beneath “Sapovnela” and the Garden letter copy await the user; editable sample wording remains in place.
+- The Garden preserves 5,036 butterflies across four depth layers and the exact phrase. Low-tier geometry cuts the audit count from 2,126,152 to 1,041,174 triangles per frame, but remains above the 300,000 phone guide; the latest recording-sized motion check read about 0.8 seconds per frame. Real-phone smoothness and full-quality performance remain unverified.
+- The Garden whistle handler was exercised and changed to “WHISTLE SENT.” The latest full phrase replay was stopped before completion; earlier desktop and phone phrase checks passed before the low-tier-only geometry changes. The complete three-scene story remains unverified.
+- Intermittent Garden bands: corrected per-vertex flake clipping that stretched one flake to 656 pixels wide; the corrected render stays 29 pixels wide. The corrected Garden ran through more than 60 seconds of motion, resizing and accelerated wrapping (419 simulated flake seconds, about 15 maximum-speed vertical wraps), with no bands in six captures, no page errors or context loss; the story-page check also passed. One console resource 404 remains unidentified. Zero recurring artifacts on the user's affected device remains unverified and awaits their device/browser details and replay.

@@ -27,11 +27,11 @@ const STAGES_WITHOUT_NOTE = [
 ] as const satisfies readonly FlowerRevelationStage[];
 
 export const FLOWER_REVELATION_DELAYS_MS = {
-  note: 3200,
-  statistics: 4700,
-  translation: 4200,
-  bridge: 4200,
-  love: 5600,
+  note: 4200,
+  statistics: 5700,
+  translation: 7200,
+  bridge: 7200,
+  love: 6600,
   butterfly: 1200,
   invitation: 0,
   navigation: 520,

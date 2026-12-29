@@ -970,4 +970,463 @@ const sections=['art','music','memories','books','letter','videos'];const navBut
 <!-- ===== END MAHI LETTER NOTIFICATION ===== -->
 
 </body>
+
+  
+
+<!-- ==========================================================
+ TWO LITTLE DISCOVERIES
+ Unified notification + two independent password destinations
+ APPEND IMMEDIATELY BEFORE THE EXISTING </body>
+========================================================== -->
+
+<style>
+#mahi-letter-root.m2-ready {
+  width: min(310px,calc(100vw - 28px));
+  right: 18px;
+  bottom: 18px;
+  transition: width .35s ease;
+}
+
+#mahi-letter-root.m2-ready .mahi-letter-card {
+  padding: 12px;
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(231,211,220,.35),transparent 45%),
+    linear-gradient(145deg,rgba(255,253,252,.99),rgba(249,242,245,.98));
+}
+
+#mahi-letter-root.m2-ready .mahi-letter-close {
+  top: 8px;
+  right: 8px;
+  width: 25px;
+  height: 25px;
+  z-index: 5;
+}
+
+#mahi-letter-root.m2-ready .m2-trigger {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:100%;
+  min-height:48px;
+  padding:2px 29px 2px 2px;
+  border:0;
+  background:transparent;
+  color:#67535e;
+  text-align:left;
+  cursor:pointer;
+}
+
+#mahi-letter-root.m2-ready .m2-emblem {
+  display:grid;
+  flex:0 0 43px;
+  width:43px;
+  height:43px;
+  place-items:center;
+  border:1px solid rgba(184,154,168,.38);
+  border-radius:14px;
+  background:linear-gradient(145deg,#fff,#f0e2e8);
+  color:#967889;
+}
+
+#mahi-letter-root.m2-ready .m2-emblem svg {
+  width:23px;
+  height:23px;
+}
+
+#mahi-letter-root.m2-ready .m2-copy {
+  flex:1;
+  min-width:0;
+}
+
+#mahi-letter-root.m2-ready .m2-title {
+  display:block;
+  margin-bottom:4px;
+  font:400 16px/1.2 Georgia,serif;
+  color:#67535e;
+}
+
+#mahi-letter-root.m2-ready .m2-subtitle {
+  display:block;
+  font:10px/1.45 Arial,sans-serif;
+  color:#92818a;
+}
+
+#mahi-letter-root.m2-ready .m2-chevron {
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border:1px solid rgba(103,83,94,.12);
+  border-radius:50%;
+  color:#967889;
+  transition:transform .3s ease;
+}
+
+#mahi-letter-root.m2-ready.m2-expanded {
+  width:min(365px,calc(100vw - 28px));
+}
+
+#mahi-letter-root.m2-ready.m2-expanded .m2-chevron {
+  transform:rotate(180deg);
+}
+
+#mahi-letter-root.m2-ready .m2-options {
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  margin-top:0;
+  transition:grid-template-rows .4s ease,opacity .3s ease,margin .3s ease;
+}
+
+#mahi-letter-root.m2-ready.m2-expanded .m2-options {
+  grid-template-rows:1fr;
+  opacity:1;
+  margin-top:12px;
+}
+
+#mahi-letter-root.m2-ready .m2-options-inner {
+  min-height:0;
+  overflow:hidden;
+}
+
+#mahi-letter-root.m2-ready .m2-option {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:11px 9px;
+  border:1px solid rgba(184,154,168,.2);
+  border-radius:13px;
+  background:rgba(255,255,255,.65);
+  color:#67535e;
+  text-align:left;
+  cursor:pointer;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+
+#mahi-letter-root.m2-ready .m2-option:hover {
+  background:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 7px 18px rgba(103,83,94,.08);
+}
+
+#mahi-letter-root.m2-ready .m2-option-icon {
+  display:grid;
+  flex:0 0 37px;
+  width:37px;
+  height:37px;
+  place-items:center;
+  border-radius:12px;
+  background:#f3e9ed;
+  color:#967889;
+  font-size:19px;
+}
+
+#mahi-letter-root.m2-ready .m2-option-copy {
+  flex:1;
+  min-width:0;
+}
+
+#mahi-letter-root.m2-ready .m2-option-title {
+  display:block;
+  margin-bottom:4px;
+  font:400 15px/1.25 Georgia,serif;
+}
+
+#mahi-letter-root.m2-ready .m2-option-description {
+  display:block;
+  color:#92818a;
+  font:10px/1.5 Arial,sans-serif;
+}
+
+#mahi-letter-root.m2-ready .m2-option-action {
+  display:block;
+  margin-top:7px;
+  color:#927487;
+  font:700 9px/1.4 Arial,sans-serif;
+  letter-spacing:.08em;
+}
+
+#mahi-letter-root.m2-ready .m2-arrow {
+  color:#a78b9a;
+  font-size:19px;
+}
+
+#mahi-letter-root.m2-ready .m2-note {
+  margin:12px 2px 1px;
+  color:#a18f98;
+  font:italic 10px/1.5 Georgia,serif;
+  text-align:center;
+}
+
+#mahi-letter-root.m2-ready.mahi-letter-dismissed {
+  width:auto;
+  right:0;
+  bottom:0;
+}
+
+#mahi-letter-root.m2-ready.mahi-letter-dismissed .mahi-letter-tab {
+  width:43px;
+  height:65px;
+}
+
+@media(max-width:480px) {
+  #mahi-letter-root.m2-ready {
+    right:12px;
+    bottom:12px;
+    width:min(310px,calc(100vw - 24px));
+  }
+  #mahi-letter-root.m2-ready.m2-expanded {
+    width:min(365px,calc(100vw - 24px));
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #mahi-letter-root.m2-ready *,
+  #mahi-letter-panel * {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+
+<script>
+(function twoLittleDiscoveries() {
+  'use strict';
+
+  const root = document.getElementById('mahi-letter-root');
+  const panel = document.getElementById('mahi-letter-panel');
+
+  if (!root || !panel || root.dataset.m2Installed) return;
+
+  const card = root.querySelector('.mahi-letter-card');
+  const closeButton = document.getElementById('mahi-letter-close');
+
+  const input = document.getElementById('mahi-letter-key');
+  const form = document.getElementById('mahi-letter-form');
+  const feedback = document.getElementById('mahi-letter-feedback');
+  const submit = document.getElementById('mahi-letter-submit');
+
+  const heading = document.getElementById('mahi-letter-panel-heading');
+  const description = document.getElementById('mahi-letter-panel-description');
+  const kicker = panel.querySelector('.mahi-letter-panel-kicker');
+  const foot = panel.querySelector('.mahi-letter-panel-foot');
+  const secondCopy = Array.from(
+    panel.querySelectorAll('.mahi-letter-panel-copy')
+  ).find(el => el.id !== 'mahi-letter-panel-description');
+
+  if (
+    !card || !closeButton || !input || !form ||
+    !feedback || !submit || !heading ||
+    !description || !kicker || !foot || !secondCopy
+  ) {
+    console.error('Two Little Discoveries: required original elements were not found.');
+    return;
+  }
+
+  root.dataset.m2Installed = 'true';
+  root.classList.add('m2-ready');
+
+  // Preserve the original close button and its existing event listener.
+  card.replaceChildren(closeButton);
+
+  card.insertAdjacentHTML('beforeend', `
+    <button class="m2-trigger" type="button"
+      id="m2-trigger" aria-expanded="false"
+      aria-controls="m2-options">
+
+      <span class="m2-emblem" aria-hidden="true">
+        <svg viewBox="0 0 40 32" fill="none">
+          <rect x="2.5" y="3.5" width="35" height="25"
+            rx="3.5" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M4 6L20 18L36 6"
+            stroke="currentColor" stroke-width="1.3"
+            stroke-linecap="round"/>
+          <path d="M29.5 2.5C29.5 .5 32.5 .5 32.5 2.5
+            C32.5 4.5 29.5 6 29.5 6
+            C29.5 6 26.5 4.5 26.5 2.5
+            C26.5 .5 29.5 .5 29.5 2.5Z"
+            fill="#b89aa8"/>
+        </svg>
+      </span>
+
+      <span class="m2-copy">
+        <span class="m2-title">Two little discoveries</span>
+        <span class="m2-subtitle">
+          A couple of little worlds are waiting for you…
+        </span>
+      </span>
+
+      <span class="m2-chevron" aria-hidden="true">⌄</span>
+    </button>
+
+    <div class="m2-options" id="m2-options">
+      <div class="m2-options-inner">
+
+        <button class="m2-option" type="button"
+          data-m2-destination="letter">
+
+          <span class="m2-option-icon" aria-hidden="true">✉</span>
+
+          <span class="m2-option-copy">
+            <span class="m2-option-title">A sealed little note</span>
+            <span class="m2-option-description">
+              A letter awaits, Mahi. There's a little world I made for you…
+            </span>
+            <span class="m2-option-action">OPEN YOUR LETTER ↗</span>
+          </span>
+
+          <span class="m2-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <div style="height:1px;margin:10px 3px;
+          background:linear-gradient(90deg,transparent,
+          rgba(184,154,168,.35),transparent)"></div>
+
+        <button class="m2-option" type="button"
+          data-m2-destination="garden">
+
+          <span class="m2-option-icon" aria-hidden="true">❀</span>
+
+          <span class="m2-option-copy">
+            <span class="m2-option-title">A garden beyond words</span>
+            <span class="m2-option-description">
+              Another little universe is waiting to be discovered…
+            </span>
+            <span class="m2-option-action">DISCOVER THE GARDEN ↗</span>
+          </span>
+
+          <span class="m2-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <p class="m2-note">
+          ✧ Some little things are worth discovering. ✧
+        </p>
+
+      </div>
+    </div>
+  `);
+
+  const trigger = document.getElementById('m2-trigger');
+  const options = root.querySelectorAll('[data-m2-destination]');
+
+  let selectedDestination = null;
+  let redirecting = false;
+
+  function toggleOptions() {
+    const expanded = root.classList.toggle('m2-expanded');
+    trigger.setAttribute('aria-expanded', String(expanded));
+  }
+
+  trigger.addEventListener('click', toggleOptions);
+
+  function openDestination(destination) {
+    if (redirecting) return;
+
+    selectedDestination = destination;
+
+    root.classList.remove('m2-expanded');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    feedback.textContent = '';
+    feedback.classList.remove('mahi-letter-feedback-success');
+    input.value = '';
+    submit.disabled = false;
+
+    if (destination === 'garden') {
+      kicker.textContent = 'A little garden, only for you';
+      heading.textContent = 'A universe waiting to bloom.';
+      description.textContent =
+        'A different little world is waiting for you beyond this door.';
+      secondCopy.textContent =
+        'Enter the secret key to discover your garden.';
+      submit.textContent = 'UNLOCK THE GARDEN ↗';
+      foot.textContent = 'A little key, another little universe';
+      input.placeholder = 'Enter your garden key';
+      input.setAttribute('aria-label', 'Garden password');
+    } else {
+      kicker.textContent = 'A note, only for you';
+      heading.textContent = 'A little world, just for you.';
+      description.textContent =
+        'Some things are meant to be discovered with a little key.';
+      secondCopy.textContent =
+        'Enter the password to open your letter.';
+      submit.textContent = 'UNLOCK YOUR LETTER ↗';
+      foot.textContent = 'A little key opens a little world';
+      input.placeholder = 'Enter your secret key';
+      input.setAttribute('aria-label', 'Letter password');
+    }
+
+    // Use the original password panel and its existing open/close behaviour.
+    panel.classList.add('mahi-letter-panel-open');
+    panel.setAttribute('aria-hidden', 'false');
+
+    window.setTimeout(() => input.focus(), 100);
+  }
+
+  options.forEach(button => {
+    button.addEventListener('click', () => {
+      openDestination(button.dataset.m2Destination);
+    });
+  });
+
+  /*
+    Capture submission before the original letter-only handler.
+    This is necessary to prevent the original handler from accepting
+    only 2510 when the garden destination is selected.
+  */
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    if (redirecting || !selectedDestination) return;
+
+    const entered = input.value.trim();
+
+    feedback.classList.remove('mahi-letter-feedback-success');
+
+    if (!entered) {
+      feedback.textContent = 'Please enter your secret key.';
+      input.focus();
+      return;
+    }
+
+    const expected =
+      selectedDestination === 'garden' ? '2212' : '2510';
+
+    if (entered !== expected) {
+      feedback.textContent = 'Not quite the right key. Try again.';
+      input.value = '';
+      input.focus();
+      return;
+    }
+
+    redirecting = true;
+    submit.disabled = true;
+
+    feedback.classList.add('mahi-letter-feedback-success');
+
+    const isGarden = selectedDestination === 'garden';
+
+    feedback.textContent = isGarden
+      ? 'Your garden is opening…'
+      : 'The letter is opening…';
+
+    const destination = isGarden
+      ? 'https://sarha.world/petals-in-universe/'
+      : 'https://sang-hoon-tere.vercel.app/';
+
+    window.setTimeout(() => {
+      window.location.assign(destination);
+    }, 350);
+
+  }, true);
+
+})();
+</script>
+
+<!-- END TWO LITTLE DISCOVERIES -->
+
+
 </html>

@@ -54,7 +54,7 @@ export function TideglassExperience() {
     >
       <Tideglass
         key={attempt}
-        data-tideglass-labels="I|LOVE|U"
+        data-tideglass-labels="I|LOVE|YOU"
         aria-hidden="true"
         className="tideglass-page__water"
         onError={() => {

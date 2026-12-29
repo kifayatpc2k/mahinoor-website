@@ -1,6 +1,6 @@
 export const FINAL_MESSAGE_CONFIG = {
   title: "Sapovnela",
-  message: "Just say the word, and I`ll give u the World, SARHA ji",
+  message: "Just say the word, and I`ll give you the World, SARHA ji",
   additionalNote: "",
   showMessage: true,
   titleDelay: 800,

@@ -1,14 +1,14 @@
 export const LETTER_CONFIG = {
   title: "A Little Message For You",
-  greeting: "To someone special,",
+  greeting: "MAHI,",
   paragraphs: [
-    "Write the first paragraph here.",
-    "Write the second paragraph here.",
-    "Write the third paragraph here.",
+    "Duniya jahaan ki baat Tumse keh doon; Dil ki baaton mein Lafz kho doon",
+    "Mil jaayein Nazrein, Aankhon se mein yeh keh doon; Baat karna... Ghabraa tum naa jaana",
+    "Chhodo duniya ko tum, ho jaayein Gum-Sum",
   ],
-  closing: "With all my love,",
-  signature: "Someone who cares",
-  nextButtonText: "There’s more waiting for you…",
+  closing: "Haazir hoon Mai, TUMHARA HI HOON MAI",
+  signature: "Bolo ek doojay mein kho jaayein HUM-TUM",
+  nextButtonText: "Chalo Door Kahin",
   showDate: false,
   date: "",
   typography: {

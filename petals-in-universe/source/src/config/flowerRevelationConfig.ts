@@ -38,14 +38,14 @@ export const FLOWER_REVELATION_DELAYS_MS = {
 } as const;
 
 export const FLOWER_REVELATION_COPY = {
-  translation: "Every expression is another way of saying “I love you.”",
-  bridge: "Different languages. Different voices. One feeling.",
-  prelude: "And somewhere among them, one message was waiting to be heard.",
-  love: "I LOVE YOU.",
+  translation: "They say it means a flower that nobody can find — a flower hidden somewhere in the world.",
+  bridge: "Perhaps that is why nobody could ever find it. Because I found mine.",
+  prelude: "And now, if anyone asks me where Sapovnela blooms, I'll know exactly where to look.",
+  love: "In YOU. Always in YOU, SARHA",
   invitationLead: "And perhaps… there is a little more.",
   invitationBrand: "MAHINOOR",
-  invitationTagline: "A little universe of music.",
-  invitationAction: "Follow the butterfly",
+  invitationTagline: "pyaari SARHA ki apni duniya",
+  invitationAction: "Follow your butterfly",
 } as const;
 
 export function getFlowerRevelationStages(hasNote: boolean) {

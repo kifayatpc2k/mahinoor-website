@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "kind": "delivery-package",
+  "id": "tideglass",
+  "templateId": "TPL-0201",
+  "title": "Tideglass",
+  "version": "0.1.0-prototype.3",
+  "status": "pre-commerce prototype",
+  "deliveryTarget": "react",
+  "entry": "adapters/react/Tideglass.js",
+  "canonicalEntry": "src/tideglass.js",
+  "configuration": "src/configuration.js",
+  "stylesheet": "src/styles.css",
+  "adapter": {
+    "id": "react",
+    "entry": "adapters/react/Tideglass.js"
+  },
+  "dependencies": [],
+  "hostDependencies": [
+    "react",
+    "react-dom"
+  ],
+  "lifecycle": [
+    "mountTideglass",
+    "ready",
+    "update",
+    "pause",
+    "play",
+    "getState",
+    "destroy"
+  ],
+  "package": {
+    "archive": "tideglass-react-0.1.0-prototype.3.zip",
+    "root": "tideglass-react-0.1.0-prototype.3",
+    "install": "INSTALL.md",
+    "include": [
+      "CUSTOMIZATION.md",
+      "INSTALL.md",
+      "MEDIA_PROVENANCE.md",
+      "README.md",
+      "THIRD_PARTY_NOTICES.md",
+      "WEBSITE-USE.md",
+      "adapters/react/Tideglass.js",
+      "delivery-manifest.json",
+      "src/configuration.js",
+      "src/noise.js",
+      "src/parting.js",
+      "src/renderer.js",
+      "src/scene.js",
+      "src/spray.js",
+      "src/styles.css",
+      "src/tideglass.js",
+      "src/water.js"
+    ]
+  }
+}
